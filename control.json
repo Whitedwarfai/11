@@ -1,0 +1,13 @@
+{
+  "variant": "15",
+  "product": {"expected": 5, "actual": 5},
+  "size": {"expected": 2, "actual": 2},
+  "stock_item": {"expected": 10, "actual": 10},
+  "customer": {"expected": 2, "actual": 2},
+  "sales_order": {"expected": 1, "actual": 1},
+  "order_line": {"expected": 1, "actual": 1},
+  "stock_total": {"expected": 19, "actual": 19},
+  "historical_total": {"expected": 115, "actual": 115},
+  "rejected_rows": {"expected": 0, "actual": 0},
+  "explanation": "Расхождений нет. Ожидаемые числа взяты из context.json (5, 2, 10, 2, 1 строк и историческая сумма 115) и из суммы stg_stock (19). Число исходных строк orders.csv (1) совпадает с числом заказов (1) и строк заказа (1). Все названия и маркировки связались однозначно, исправлений и отклонений в принятом импорте нет."
+}

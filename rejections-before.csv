@@ -1,0 +1,63 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Хост: 127.0.0.1
+-- Время создания: Дек 19 2026 г., 11:54
+-- Версия сервера: 10.11.20-MariaDB
+-- Версия PHP: 8.6.1
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- База данных: `pm11_check_v15`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Структура таблицы `import_issue`
+--
+
+CREATE TABLE `import_issue` (
+  `source_file` varchar(80) NOT NULL,
+  `source_row` bigint(20) UNSIGNED NOT NULL,
+  `issue_code` varchar(40) NOT NULL,
+  `reason` text NOT NULL,
+  `disposition` varchar(20) NOT NULL DEFAULT 'отклонено',
+  `old_value` text DEFAULT NULL,
+  `new_value` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
+--
+-- Дамп данных таблицы `import_issue`
+--
+
+INSERT INTO `import_issue` (`source_file`, `source_row`, `issue_code`, `reason`) VALUES
+('orders.csv', 2, 'order_item', 'Модель, категория или размерная позиция заказа не найдена в остатках'),
+('orders.csv', 2, 'quantity_price', 'Количество и историческая цена должны быть положительными'),
+('products.csv', 2, 'price_value', 'Цена должна быть положительным числом с точкой и не более чем двумя знаками'),
+('stock.csv', 2, 'stock_link', 'Модель или маркировка не найдена однозначно');
+
+--
+-- Индексы сохранённых таблиц
+--
+
+--
+-- Индексы таблицы `import_issue`
+--
+ALTER TABLE `import_issue`
+  ADD PRIMARY KEY (`source_file`,`source_row`,`issue_code`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
